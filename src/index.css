@@ -1,0 +1,20 @@
+@import './styles/reset.css';
+@import './styles/tokens.css';
+@import './styles/fonts.css';
+@import './styles/utilities.css';
+
+:root {
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}

@@ -1,0 +1,16 @@
+:root {
+  --color-text: #ffffff;
+  --color-background: #08090b;
+  --color-surface: #15171c;
+  --color-orange: #ff6b35;
+  --color-silver: #c0c0c0;
+  --font-sans: "Portfolio Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --container-gutter: 1.25rem;
+  --container-width: 80rem;
+}
