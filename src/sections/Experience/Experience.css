@@ -33,7 +33,7 @@
   line-height: 0.94;
 }
 
-.experience-section__heading h2 span {
+.experience-section__heading h2 .cinematic-text__accent {
   color: var(--color-orange);
 }
 

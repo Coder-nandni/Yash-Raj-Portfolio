@@ -7,40 +7,79 @@ function CustomCursor() {
   useEffect(() => {
     const finePointer = window.matchMedia('(pointer: fine)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    if (!finePointer.matches || reducedMotion.matches) return undefined
-
-    document.body.classList.add('has-custom-cursor')
     let frameId = 0
+    let cursorEnabled = false
     let targetX = window.innerWidth / 2
     let targetY = window.innerHeight / 2
     let ringX = targetX
     let ringY = targetY
 
-    const updatePointer = (event) => {
-      targetX = event.clientX
-      targetY = event.clientY
+    const animateRing = () => {
+      const deltaX = targetX - ringX
+      const deltaY = targetY - ringY
+      ringX += deltaX * 0.2
+      ringY += deltaY * 0.2
+
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`
       }
-    }
-
-    const animateRing = () => {
-      ringX += (targetX - ringX) * 0.16
-      ringY += (targetY - ringY) * 0.16
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`
       }
-      frameId = window.requestAnimationFrame(animateRing)
+
+      if (Math.abs(deltaX) + Math.abs(deltaY) > 0.2) {
+        frameId = window.requestAnimationFrame(animateRing)
+      } else {
+        ringX = targetX
+        ringY = targetY
+        frameId = 0
+      }
     }
 
-    window.addEventListener('pointermove', updatePointer, { passive: true })
-    frameId = window.requestAnimationFrame(animateRing)
+    const updatePointer = (event) => {
+      targetX = event.clientX
+      targetY = event.clientY
+      if (!frameId) frameId = window.requestAnimationFrame(animateRing)
+    }
+
+    const updateCursorAvailability = () => {
+      const shouldEnable = finePointer.matches && !reducedMotion.matches
+      if (shouldEnable === cursorEnabled) return
+
+      cursorEnabled = shouldEnable
+      document.body.classList.toggle('has-custom-cursor', cursorEnabled)
+      if (cursorEnabled) {
+        const centerX = window.innerWidth / 2
+        const centerY = window.innerHeight / 2
+        cursorRef.current?.style.setProperty('transform', `translate3d(${centerX}px, ${centerY}px, 0)`)
+        ringRef.current?.style.setProperty('transform', `translate3d(${centerX}px, ${centerY}px, 0)`)
+        window.addEventListener('pointermove', updatePointer, { passive: true })
+      } else {
+        window.removeEventListener('pointermove', updatePointer)
+        window.cancelAnimationFrame(frameId)
+        frameId = 0
+      }
+    }
+
+    const subscribe = (mediaQuery) => {
+      if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', updateCursorAvailability)
+      else mediaQuery.addListener(updateCursorAvailability)
+    }
+    const unsubscribe = (mediaQuery) => {
+      if (mediaQuery.removeEventListener) mediaQuery.removeEventListener('change', updateCursorAvailability)
+      else mediaQuery.removeListener(updateCursorAvailability)
+    }
+
+    subscribe(finePointer)
+    subscribe(reducedMotion)
+    updateCursorAvailability()
 
     return () => {
       document.body.classList.remove('has-custom-cursor')
       window.removeEventListener('pointermove', updatePointer)
       window.cancelAnimationFrame(frameId)
+      unsubscribe(finePointer)
+      unsubscribe(reducedMotion)
     }
   }, [])
 

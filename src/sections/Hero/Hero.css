@@ -838,6 +838,14 @@ body.has-custom-cursor button {
     border-bottom: 0;
   }
 
+.mobile-nav a[aria-current='location'] {
+  color: var(--color-orange);
+}
+
+.mobile-nav a[aria-current='location'] span {
+  color: #fff;
+}
+
   .mobile-nav a span {
     color: #ff6b35;
     font-size: 0.57rem;

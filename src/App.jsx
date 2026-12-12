@@ -7,7 +7,9 @@ import Hero from './sections/Hero/Hero.jsx'
 import About from './sections/About/About.jsx'
 import Expertise from './sections/Expertise/Expertise.jsx'
 import Experience from './sections/Experience/Experience.jsx'
+import BrandsInMotion from './sections/Showreel/BrandsInMotion.jsx'
 import Showreel from './sections/Showreel/Showreel.jsx'
+import Contact from './sections/Contact/Contact.jsx'
 import useSmoothScroll from './hooks/useSmoothScroll.js'
 
 function App() {
@@ -50,7 +52,9 @@ function App() {
         <About prefersReducedMotion={prefersReducedMotion} />
         <Expertise prefersReducedMotion={prefersReducedMotion} />
         <Experience prefersReducedMotion={prefersReducedMotion} />
+        <BrandsInMotion prefersReducedMotion={prefersReducedMotion} />
         <Showreel prefersReducedMotion={prefersReducedMotion} />
+        <Contact prefersReducedMotion={prefersReducedMotion} />
       </main>
       <CustomCursor />
       <AnimatePresence>

@@ -15,6 +15,32 @@
   border: 0;
 }
 
+.cinematic-text__visual {
+  display: inline;
+  perspective: 700px;
+}
+
+.cinematic-text__visual span {
+  display: inline-block;
+}
+
+.cinematic-text__word {
+  white-space: nowrap;
+}
+
+.cinematic-text__accent {
+  color: var(--color-orange);
+}
+
+.word-reveal__visual {
+  display: block;
+}
+
+.word-reveal__visual > span,
+.word-reveal__visual > span > span {
+  display: inline-block;
+}
+
 @media (min-width: 48rem) {
   :root {
     --container-gutter: 2rem;

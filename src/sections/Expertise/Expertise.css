@@ -28,7 +28,7 @@
   line-height: 0.94;
 }
 
-.expertise-section__heading h2 span {
+.expertise-section__heading h2 .cinematic-text__accent {
   color: var(--color-orange);
 }
 
@@ -47,6 +47,7 @@
 }
 
 .expertise-grid__item {
+  display: flex;
   min-width: 0;
 }
 
@@ -57,6 +58,8 @@
   --light-y: 50%;
   position: relative;
   display: flex;
+  width: 100%;
+  height: 100%;
   min-height: 260px;
   flex-direction: column;
   padding: clamp(22px, 2.2vw, 32px);

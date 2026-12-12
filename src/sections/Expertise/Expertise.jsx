@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import expertise from '../../data/expertise.js'
+import CinematicText from '../../components/animations/CinematicText.jsx'
+import WordReveal from '../../components/animations/WordReveal.jsx'
 import './Expertise.css'
 
 function Expertise({ prefersReducedMotion }) {
@@ -34,8 +36,12 @@ function Expertise({ prefersReducedMotion }) {
       <div className="expertise-section__inner">
         <div className="expertise-section__heading">
           <p className="section-kicker"><span>03</span> WHAT I DO</p>
-          <h2 id="expertise-title">WHAT I BRING <span>TO THE TABLE.</span></h2>
-          <p>Creativity meets strategy. Every frame has a purpose.</p>
+          <CinematicText id="expertise-title" prefersReducedMotion={prefersReducedMotion}>
+            WHAT I BRING <span className="cinematic-text__accent">TO THE TABLE.</span>
+          </CinematicText>
+          <WordReveal prefersReducedMotion={prefersReducedMotion}>
+            Creativity meets strategy. Every frame has a purpose.
+          </WordReveal>
         </div>
 
         <motion.div

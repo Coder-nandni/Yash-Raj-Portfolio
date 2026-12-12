@@ -18,11 +18,29 @@ function ExperienceEntry({ entry, index, prefersReducedMotion }) {
         </div>
         <h3>{entry.organization}</h3>
         <p className="experience-entry__role">{entry.role}</p>
-        <ul className="experience-entry__responsibilities">
+        <motion.ul
+          className="experience-entry__responsibilities"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.25 }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: prefersReducedMotion ? 0 : 0.07 } },
+          }}
+        >
           {entry.responsibilities.map((responsibility) => (
-            <li key={responsibility}>{responsibility}</li>
+            <motion.li
+              key={responsibility}
+              variants={{
+                hidden: { opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 8 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: 'easeOut' }}
+            >
+              {responsibility}
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
       </article>
       <span className="experience-entry__marker" aria-hidden="true">
         {String(index + 1).padStart(2, '0')}

@@ -48,8 +48,8 @@
   line-height: 0.93;
 }
 
-.about-section__heading h2 span,
-.about-process__heading h3 span {
+.about-section__heading h2 .cinematic-text__accent,
+.about-process__heading h3 .cinematic-text__accent {
   color: var(--color-orange);
 }
 

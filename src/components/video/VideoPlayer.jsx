@@ -13,11 +13,17 @@ function formatTime(seconds) {
   return hours ? `${String(hours).padStart(2, '0')}:${clock}` : clock
 }
 
-function VideoPlayer({ video }) {
+function VideoPlayer({ video, preload = 'none', lazy = false }) {
   const playerRef = useRef(null)
+  const screenRef = useRef(null)
   const videoRef = useRef(null)
+  const sourceAttachedRef = useRef(!lazy)
   const [playing, setPlaying] = useState(false)
   const [duration, setDuration] = useState(0)
+  const [aspectRatio, setAspectRatio] = useState(() => (
+    video.width > 0 && video.height > 0 ? video.width / video.height : 16 / 9
+  ))
+  const [frameSize, setFrameSize] = useState(null)
   const [currentTime, setCurrentTime] = useState(0)
   const [volume, setVolume] = useState(1)
   const [muted, setMuted] = useState(false)
@@ -25,13 +31,55 @@ function VideoPlayer({ video }) {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    const video = videoRef.current
     const updateFullscreen = () => {
       setFullscreen(document.fullscreenElement === playerRef.current)
     }
 
     document.addEventListener('fullscreenchange', updateFullscreen)
-    return () => document.removeEventListener('fullscreenchange', updateFullscreen)
+    return () => {
+      document.removeEventListener('fullscreenchange', updateFullscreen)
+      video?.pause()
+    }
   }, [])
+
+  useEffect(() => {
+    const player = playerRef.current
+    const screen = screenRef.current
+    if (!player || !screen) return undefined
+
+    const updateFrameSize = () => {
+      const availableWidth = player.clientWidth
+      if (!availableWidth) return
+
+      const computedMaxHeight = Number.parseFloat(window.getComputedStyle(screen).maxHeight)
+      const maxHeight = Number.isFinite(computedMaxHeight)
+        ? computedMaxHeight
+        : window.innerHeight * 0.78
+      const height = Math.min(maxHeight, availableWidth / aspectRatio)
+      const width = height * aspectRatio
+
+      setFrameSize((current) => (
+        current
+        && Math.abs(current.width - width) < 1
+        && Math.abs(current.height - height) < 1
+          ? current
+          : { width, height }
+      ))
+    }
+
+    updateFrameSize()
+    const observer = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(updateFrameSize)
+    observer?.observe(player)
+    window.addEventListener('resize', updateFrameSize)
+
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', updateFrameSize)
+    }
+  }, [aspectRatio, fullscreen])
 
   const togglePlayback = async () => {
     const element = videoRef.current
@@ -39,6 +87,12 @@ function VideoPlayer({ video }) {
 
     if (element.paused) {
       try {
+        if (!sourceAttachedRef.current) {
+          element.src = element.dataset.src || video.src
+          element.removeAttribute('data-src')
+          sourceAttachedRef.current = true
+          element.load()
+        }
         await element.play()
         setError('')
       } catch {
@@ -88,16 +142,29 @@ function VideoPlayer({ video }) {
 
   return (
     <div className="video-player" ref={playerRef}>
-      <div className={`video-player__screen${playing ? ' is-playing' : ''}`}>
+      <div
+        ref={screenRef}
+        className={`video-player__screen${playing ? ' is-playing' : ''}`}
+        style={{
+          '--video-aspect-ratio': aspectRatio,
+          width: frameSize ? `${frameSize.width}px` : '100%',
+          height: frameSize ? `${frameSize.height}px` : 'auto',
+        }}
+      >
         <video
           ref={videoRef}
-          src={video.src}
+          src={lazy ? undefined : video.src}
+          data-src={lazy ? video.src : undefined}
           poster={video.poster}
-          preload="none"
+          preload={lazy ? 'none' : preload}
           playsInline
           aria-label={video.title}
           onLoadedMetadata={(event) => {
-            setDuration(event.currentTarget.duration)
+            const element = event.currentTarget
+            setDuration(element.duration)
+            if (element.videoWidth && element.videoHeight) {
+              setAspectRatio(element.videoWidth / element.videoHeight)
+            }
             setError('')
           }}
           onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}

@@ -16,7 +16,7 @@ describe('hero experience', () => {
     expect(markup).toContain('DIGITAL MARKETER')
     expect(markup).toContain('CONTENT CREATOR')
     expect(markup).toContain('CINEMATOGRAPHER')
-    expect(markup).toContain('/assets/yash/images/Yash_Raj_Photo_Under_2MB.jpg.jpeg')
+    expect(markup).toContain('/assets/yash/images/image.png')
     expect(markup).toContain('Turning Ideas Into')
   })
 

@@ -141,6 +141,8 @@ function Scene({ count, prefersReducedMotion }) {
 
 function HeroScene({ eventSource, prefersReducedMotion }) {
   const [isSmallScreen, setIsSmallScreen] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
+  const sceneRef = useRef(null)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 700px)')
@@ -150,12 +152,27 @@ function HeroScene({ eventSource, prefersReducedMotion }) {
     return () => mediaQuery.removeEventListener('change', updateScreenSize)
   }, [])
 
+  useEffect(() => {
+    const scene = sceneRef.current
+    if (!scene || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true)
+      return undefined
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting)
+    }, { rootMargin: '120px' })
+
+    observer.observe(scene)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="hero-scene" aria-hidden="true">
+    <div ref={sceneRef} className="hero-scene" aria-hidden="true">
       <Canvas
         camera={{ position: [0, 0, 9], fov: 38 }}
         dpr={isSmallScreen ? 1 : [1, 1.35]}
-        frameloop={prefersReducedMotion ? 'demand' : 'always'}
+        frameloop={prefersReducedMotion || !isVisible ? 'demand' : 'always'}
         gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
         eventSource={eventSource}
         eventPrefix="client"

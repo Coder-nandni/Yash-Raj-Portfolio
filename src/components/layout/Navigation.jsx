@@ -13,6 +13,7 @@ const links = [
 function Navigation({ onUnavailableSection }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeHref, setActiveHref] = useState('#home')
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
@@ -31,6 +32,28 @@ function Navigation({ onUnavailableSection }) {
       window.cancelAnimationFrame(frameId)
       window.removeEventListener('scroll', updateScrollState)
     }
+  }, [])
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined
+
+    const visibleSections = new Map()
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleSections.set(`#${entry.target.id}`, entry.intersectionRatio)
+        else visibleSections.delete(`#${entry.target.id}`)
+      })
+
+      const current = [...visibleSections.entries()].sort((first, second) => second[1] - first[1])[0]
+      if (current) setActiveHref(current[0])
+    }, { rootMargin: '-18% 0px -62% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] })
+
+    links.forEach(({ href }) => {
+      const section = document.getElementById(href.slice(1))
+      if (section) observer.observe(section)
+    })
+
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -53,16 +76,20 @@ function Navigation({ onUnavailableSection }) {
       </a>
 
       <nav className="desktop-nav" aria-label="Main navigation">
-        {links.map((link, index) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className={index === 0 ? 'is-active' : ''}
-            onClick={onUnavailableSection}
-          >
-            {link.label}
-          </a>
-        ))}
+        {links.map((link) => {
+          const isActive = activeHref === link.href
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              className={isActive ? 'is-active' : ''}
+              aria-current={isActive ? 'location' : undefined}
+              onClick={onUnavailableSection}
+            >
+              {link.label}
+            </a>
+          )
+        })}
       </nav>
 
       <a className="site-header__availability" href="#contact" onClick={onUnavailableSection}>
@@ -92,19 +119,23 @@ function Navigation({ onUnavailableSection }) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: 'easeOut' }}
           >
-            {links.map((link, index) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(event) => {
-                  onUnavailableSection(event)
-                  closeMenu()
-                }}
-              >
-                <span>0{index + 1}</span>
-                {link.label}
-              </a>
-            ))}
+            {links.map((link, index) => {
+              const isActive = activeHref === link.href
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={(event) => {
+                    onUnavailableSection(event)
+                    closeMenu()
+                  }}
+                >
+                  <span>0{index + 1}</span>
+                  {link.label}
+                </a>
+              )
+            })}
           </motion.nav>
         )}
       </AnimatePresence>

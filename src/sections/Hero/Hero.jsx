@@ -91,7 +91,7 @@ function Hero({ prefersReducedMotion, onUnavailableSection }) {
         <div className="hero__portrait-glow" />
         <img
           className="hero__portrait"
-          src="/assets/yash/images/Yash_Raj_Photo_Under_2MB.jpg.jpeg"
+          src="/assets/yash/images/image.png"
           alt="Portrait of Yash Raj, seated against a warm rust-orange background"
           width="1024"
           height="1536"

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Aperture, Compass, Clapperboard, TrendingUp } from 'lucide-react'
+import CinematicText from '../../components/animations/CinematicText.jsx'
+import WordReveal from '../../components/animations/WordReveal.jsx'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './About.css'
@@ -163,7 +165,9 @@ function About({ prefersReducedMotion }) {
       <div className="about-section__inner">
         <div className="about-section__heading">
           <p className="section-kicker"><span>01</span> THE CREATIVE MIND</p>
-          <h2 id="about-title">THE MIND BEHIND <span>THE FRAME.</span></h2>
+          <CinematicText id="about-title" prefersReducedMotion={prefersReducedMotion}>
+            THE MIND BEHIND <span className="cinematic-text__accent">THE FRAME.</span>
+          </CinematicText>
         </div>
 
         <div className="about-story">
@@ -202,10 +206,10 @@ function About({ prefersReducedMotion }) {
           >
             <p className="about-story__overline">A LITTLE ABOUT ME</p>
             <h3>Hi, I’m <span>Yash Raj.</span></h3>
-            <p className="about-story__lead">
+            <WordReveal className="about-story__lead" prefersReducedMotion={prefersReducedMotion}>
               I am a Digital Marketer, Content Creator, Social Media Manager, and PR Professional
               passionate about creating impactful digital experiences.
-            </p>
+            </WordReveal>
             <p>
               My work combines creative storytelling, cinematic video production, social media
               strategy, public relations, and brand communication. From planning shoots and creating
@@ -240,8 +244,12 @@ function About({ prefersReducedMotion }) {
         <div className="about-process">
           <div className="about-process__heading">
             <p className="section-kicker"><span>02</span> A CREATIVE APPROACH</p>
-            <h3>HOW I TURN IDEAS <span>INTO IMPACT.</span></h3>
-            <p>Four connected stages, shaped around the story and its audience.</p>
+            <CinematicText as="h3" prefersReducedMotion={prefersReducedMotion}>
+              HOW I TURN IDEAS <span className="cinematic-text__accent">INTO IMPACT.</span>
+            </CinematicText>
+            <WordReveal prefersReducedMotion={prefersReducedMotion}>
+              Four connected stages, shaped around the story and its audience.
+            </WordReveal>
           </div>
           <ol className="about-process__steps" ref={processRef} aria-label="Creative approach">
             {process.map((step, index) => {

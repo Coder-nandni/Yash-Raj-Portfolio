@@ -33,7 +33,7 @@
   line-height: 0.96;
 }
 
-.showreel-section__heading h2 span {
+.showreel-section__heading h2 .cinematic-text__accent {
   color: var(--color-orange);
 }
 
@@ -155,17 +155,17 @@
 .showreel-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: clamp(20px, 2.8vw, 38px) 16px;
   perspective: 1300px;
 }
 
 .showreel-dialog {
-  width: min(100% - 32px, 1120px);
+  width: min(calc(100vw - 24px), 1120px);
   max-width: none;
-  max-height: min(92vh, 900px);
+  max-height: min(calc(100dvh - 24px), 900px);
   padding: clamp(16px, 3vw, 32px);
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid rgba(192, 192, 192, 0.2);
   background: #0c0d10;
   color: #fff;
@@ -177,8 +177,19 @@
 }
 
 .showreel-dialog__content {
+  display: flex;
   width: min(100%, 1000px);
+  max-height: calc(100dvh - 56px);
+  flex-direction: column;
   margin-inline: auto;
+}
+
+.showreel-dialog .video-player {
+  min-height: 0;
+}
+
+.showreel-dialog .video-player__screen {
+  max-height: max(0px, calc(100dvh - 230px));
 }
 
 .showreel-dialog__heading {
@@ -229,6 +240,13 @@
   margin: 12px 0 0;
   color: rgba(192, 192, 192, 0.56);
   font-size: 0.74rem;
+}
+
+body.showreel-dialog-open,
+body.showreel-dialog-open a,
+body.showreel-dialog-open button,
+body.showreel-dialog-open input {
+  cursor: auto !important;
 }
 
 @media (max-width: 1120px) {
@@ -290,6 +308,53 @@
   .showreel-filter {
     min-height: 44px;
     padding-inline: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .showreel-dialog {
+    width: calc(100vw - 20px);
+    padding: 12px;
+  }
+
+  .showreel-dialog__content {
+    max-height: calc(100dvh - 44px);
+  }
+
+  .showreel-dialog__heading {
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .showreel-dialog__close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .showreel-dialog__filename {
+    margin-top: 8px;
+  }
+}
+
+@media (max-height: 480px) {
+  .showreel-dialog {
+    padding-block: 8px;
+  }
+
+  .showreel-dialog__heading {
+    margin-bottom: 6px;
+  }
+
+  .showreel-dialog__heading h2 {
+    font-size: 1.25rem;
+  }
+
+  .showreel-dialog .video-player__screen {
+    max-height: max(0px, calc(100dvh - 170px));
+  }
+
+  .showreel-dialog__filename {
+    display: none;
   }
 }
 

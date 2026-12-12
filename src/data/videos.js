@@ -163,8 +163,8 @@ const videoAssets = [
   },
   {
     id: 'whatsapp-2026-12-05-161213',
-    title: 'Campus Moment',
-    fileName: 'WhatsApp Video 2026-12-05 at 16.12.13.mp4',
+    title: 'A Day to Remember',
+    fileName: 'Little Moments, Big Memories ❤️',
     format: 'MP4',
     durationSeconds: 21.75,
     src: '/assets/yash/videos/WhatsApp Video 2026-12-05 at 16.12.13.mp4',
@@ -175,7 +175,15 @@ const videoAssets = [
 
 export const featuredVideoId = 'img-1307'
 
-export const featuredVideo = videoAssets.find((video) => video.id === featuredVideoId)
+const creatorPortraitVideo = videoAssets.find((video) => video.id === featuredVideoId)
+
+export const featuredVideo = {
+  ...creatorPortraitVideo,
+  fileName: 'IMG_1317.MP4',
+  durationSeconds: 47,
+  src: '/assets/yash/videos/IMG_1317.MP4',
+  poster: '/assets/yash/thumbnails/img-1317.jpg',
+}
 
 export const playableVideoAssets = videoAssets.filter((video) => video.webPlayable !== false)
 

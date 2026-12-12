@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ExperienceEntry from '../../components/experience/ExperienceEntry.jsx'
+import CinematicText from '../../components/animations/CinematicText.jsx'
+import WordReveal from '../../components/animations/WordReveal.jsx'
 import experience from '../../data/experience.js'
 import './Experience.css'
 
@@ -52,10 +54,12 @@ function Experience({ prefersReducedMotion }) {
           transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: 'easeOut' }}
         >
           <p className="section-kicker"><span>04</span> PROFESSIONAL EXPERIENCE</p>
-          <h2 id="experience-title">THE JOURNEY <span>SO FAR.</span></h2>
-          <p>
+          <CinematicText id="experience-title" prefersReducedMotion={prefersReducedMotion}>
+            THE JOURNEY <span className="cinematic-text__accent">SO FAR.</span>
+          </CinematicText>
+          <WordReveal prefersReducedMotion={prefersReducedMotion}>
             Every experience adds a new perspective. Every project creates an opportunity to grow.
-          </p>
+          </WordReveal>
         </motion.header>
 
         <div className="experience-timeline-wrap" ref={timelineRef}>

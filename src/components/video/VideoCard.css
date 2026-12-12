@@ -1,11 +1,16 @@
 .video-card {
+  display: flex;
+  height: 100%;
   min-width: 0;
+  flex-direction: column;
   perspective: 1100px;
 }
 
 .video-card__button {
   display: flex;
   width: 100%;
+  height: 100%;
+  flex: 1;
   flex-direction: column;
   padding: 0;
   border: 0;
@@ -91,6 +96,7 @@
 .video-card__details {
   display: flex;
   width: 100%;
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   gap: 7px;
@@ -114,6 +120,7 @@
 }
 
 .video-card__filename {
+  margin-top: auto;
   max-width: 100%;
   overflow: hidden;
   color: rgba(192, 192, 192, 0.56);

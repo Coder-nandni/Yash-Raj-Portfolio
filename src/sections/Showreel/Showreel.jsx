@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import VideoCard from '../../components/video/VideoCard.jsx'
 import VideoPlayer from '../../components/video/VideoPlayer.jsx'
+import CinematicText from '../../components/animations/CinematicText.jsx'
+import WordReveal from '../../components/animations/WordReveal.jsx'
 import { featuredVideo, playableVideoAssets, videoCategories } from '../../data/videos.js'
 import './Showreel.css'
 
@@ -17,11 +19,17 @@ function Showreel({ prefersReducedMotion }) {
     if (!selectedVideo || !dialog) return undefined
 
     dialog.showModal()
-    const clearSelection = () => setSelectedVideo(null)
+    document.body.classList.add('showreel-dialog-open')
+    const clearSelection = () => {
+      dialog.querySelector('video')?.pause()
+      setSelectedVideo(null)
+    }
     dialog.addEventListener('close', clearSelection)
 
     return () => {
       dialog.removeEventListener('close', clearSelection)
+      document.body.classList.remove('showreel-dialog-open')
+      dialog.querySelector('video')?.pause()
       if (dialog.open) dialog.close()
     }
   }, [selectedVideo])
@@ -50,8 +58,12 @@ function Showreel({ prefersReducedMotion }) {
           transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: 'easeOut' }}
         >
           <p className="section-kicker"><span>06</span> SELECTED STORIES</p>
-          <h2 id="showreel-title">EVERY FRAME TELLS <span>A STORY.</span></h2>
-          <p>Creativity in motion. Stories beyond the ordinary.</p>
+          <CinematicText id="showreel-title" prefersReducedMotion={prefersReducedMotion}>
+            EVERY FRAME TELLS <span className="cinematic-text__accent">A STORY.</span>
+          </CinematicText>
+          <WordReveal prefersReducedMotion={prefersReducedMotion}>
+            Creativity in motion. Stories beyond the ordinary.
+          </WordReveal>
         </motion.header>
 
         <div className="showreel-feature">
@@ -72,7 +84,9 @@ function Showreel({ prefersReducedMotion }) {
           <div className="showreel-gallery__heading">
             <div>
               <p className="section-kicker"><span>01</span> THE VIDEO ARCHIVE</p>
-              <h3>Stories, in every format.</h3>
+              <CinematicText as="h3" prefersReducedMotion={prefersReducedMotion}>
+                Stories, in every format.
+              </CinematicText>
             </div>
             <p>{filteredVideos.length} videos / actual supplied footage</p>
           </div>
@@ -136,7 +150,7 @@ function Showreel({ prefersReducedMotion }) {
                 <X size={21} />
               </button>
             </div>
-            <VideoPlayer key={selectedVideo.id} video={selectedVideo} />
+            <VideoPlayer key={selectedVideo.id} video={selectedVideo} preload="metadata" />
             <p className="showreel-dialog__filename">{selectedVideo.fileName}</p>
           </div>
         )}
